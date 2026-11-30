@@ -1,6 +1,5 @@
-# Pin the distribution release so package availability cannot change underneath
-# otherwise identical CI image rebuilds.
-FROM ubuntu:24.04
+# Use the official Ubuntu image as the base
+FROM ubuntu:latest
 
 # Metadata as described above
 LABEL maintainer="your-email@example.com"
@@ -36,7 +35,7 @@ ENV LC_ALL=en_US.UTF-8
 # Java 25
 #
 
-ENV JDK_DOWNLOAD_URL=https://cdn.azul.com/zulu/bin/zulu25.36.205-ca-jdk25.0.4.1-linux_x64.tar.gz
+ENV JDK_DOWNLOAD_URL=https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-linux_x64.tar.gz
                      
 RUN curl --fail --retry 3 --output archive.tar.gz --location ${JDK_DOWNLOAD_URL} && \
 	mkdir -p /opt/java/jdk && \
@@ -51,7 +50,7 @@ ENV PATH=${JAVA_HOME}/bin:${PATH}
 # Java 8 for GWT
 #
 
-ENV JDK_8_DOWNLOAD_URL=https://cdn.azul.com/zulu/bin/zulu8.74.0.17-ca-jdk8.0.392-linux_x64.tar.gz
+ENV JDK_8_DOWNLOAD_URL=https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-linux_x64.tar.gz
 
 RUN curl --fail --retry 3 --output archive.tar.gz --location ${JDK_8_DOWNLOAD_URL} && \
 	mkdir -p /opt/java/jdk8 && \
@@ -79,3 +78,4 @@ RUN echo $SHELL
 SHELL ["/bin/bash", "-c"]
 
 RUN echo $SHELL
+
